@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik Pratama Mitra Mulya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.ico">
+    <style>
+/* ===================================================
+   KLINIK PRATAMA MITRA MULYA — Main Stylesheet
+   Aesthetic: Warm Medical Professional · Organic Modern
+   =================================================== */
+
+:root {
+    --primary: #1a4a3a;
+    --primary-light: #2d6e57;
+    --accent: #c8964a;
+    --accent-light: #e8b96a;
+    --bg: #faf8f4;
+    --bg-alt: #f0ede6;
+    --text: #1e1e1e;
+    --text-muted: #6b6b6b;
+    --white: #ffffff;
+    --card-bg: #ffffff;
+    --border: #e0dbd2;
+    --shadow: 0 4px 32px rgba(26, 74, 58, 0.08);
+    --shadow-hover: 0 12px 48px rgba(26, 74, 58, 0.18);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --nav-h: 72px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* ========== TYPOGRAPHY ========== */
+h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+h4, h5, label { font-family: 'DM Sans', sans-serif; font-weight: 600; }
+em { font-family: 'DM Serif Display', serif; font-style: italic; color: var(--accent); }
+
+a { color: var(--primary); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--accent); }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+/* ========== NAVBAR ========== */
+.navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    height: var(--nav-h);
+    transition: all var(--transition);
+}
+.navbar.scrolled {
+    background: rgba(250, 248, 244, 0.95);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 2px 20px rgba(26,74,58,0.08);
+}
+.nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    color: var(--primary);
+}
+.logo-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 50px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    transition: opacity var(--transition);
+}
+.logo-mark img { width: 100%; height: 100%; object-fit: cover; }
+.logo-mark.small { width: 34px; height: 34px; }
+.nav-logo:hover .logo-mark { opacity: 0.8; }
+.logo-text { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--primary); }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+}
+.nav-link {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    transition: all var(--transition);
+}
+.nav-link:hover { background: var(--bg-alt); color: var(--primary); }
+.nav-link.nav-cta {
+    background: var(--primary);
+    color: var(--white);
+    padding: 10px 20px;
+}
+.nav-link.nav-cta:hover { background: var(--accent); color: var(--white); }
+.nav-link.active { color: var(--primary); background: var(--bg-alt); }
+
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+.burger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: all var(--transition);
+}
+.burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* MOBILE MENU */
+.mobile-menu {
+    position: fixed;
+    top: var(--nav-h);
+    left: 0; right: 0;
+    background: var(--white);
+    padding: 1.5rem 2rem;
+    box-shadow: var(--shadow);
+    z-index: 999;
+    transform: translateY(-110%);
+    transition: transform var(--transition);
+}
+.mobile-menu.open { transform: translateY(0); }
+.mobile-menu ul { list-style: none; }
+.mobile-menu li { border-bottom: 1px solid var(--border); }
+.mobile-link {
+    display: block;
+    padding: 1rem 0;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text);
+}
+.mobile-link:hover { color: var(--primary); }
+
+/* ========== HERO ========== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: calc(var(--nav-h) + 4rem) 2rem 6rem;
+    background: var(--primary);
+}
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+.hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+}
+.orb-1 {
+    width: 600px;
+    height: 600px;
+    background: var(--accent-light);
+    top: -200px; right: -100px;
+    animation: float 8s ease-in-out infinite;
+}
+.orb-2 {
+    width: 400px;
+    height: 400px;
+    background: #6bc4a0;
+    bottom: -100px; left: -100px;
+    animation: float 10s ease-in-out infinite reverse;
+}
+.hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+@keyframes float {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 760px;
+    color: var(--white);
+}
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+    animation: fadeInDown 0.8s ease;
+}
+.badge-dot {
+    width: 8px; height: 8px;
+    background: var(--accent-light);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.hero-title {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.8s ease 0.2s both;
+}
+.hero-title em { color: var(--accent-light); }
+
+.hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.8);
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 4rem;
+    animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all var(--transition);
+    border: 2px solid var(--accent);
+}
+.btn-primary:hover {
+    background: var(--accent-light);
+    border-color: var(--accent-light);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(200, 150, 74, 0.4);
+}
+.btn-primary.small { padding: 10px 22px; font-size: 0.85rem; }
+.btn-primary.large { padding: 16px 40px; font-size: 1rem; }
+
+.btn-ghost {
+    display: inline-block;
+    background: transparent;
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 2px solid rgba(255,255,255,0.4);
+    transition: all var(--transition);
+}
+.btn-ghost:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.7);
+    color: var(--white);
+}
+.btn-ghost.dark { color: var(--primary); border-color: var(--primary); }
+.btn-ghost.dark:hover { background: var(--primary); color: var(--white); }
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    animation: fadeInUp 0.8s ease 0.8s both;
+}
+.stat { text-align: center; }
+.stat strong { display: block; font-size: 2rem; font-family: 'Playfair Display', serif; color: var(--accent-light); }
+.stat span { font-size: 0.8rem; color: rgba(255,255,255,0.6); letter-spacing: 0.05em; text-transform: uppercase; }
+.stat-divider { width: 1px; height: 50px; background: rgba(255,255,255,0.2); }
+
+.hero-scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: fadeIn 1s ease 1.2s both;
+}
+.scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollDrop 2s ease infinite;
+}
+@keyframes scrollDrop { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+/* ========== SECTIONS ========== */
+.section {
+    padding: 8rem 0;
+    position: relative;
+}
+.section-alt { background: var(--bg-alt); }
+
+.section-label {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+}
+.section-intro {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin-bottom: 4rem;
+    line-height: 1.8;
+}
+
+/* ========== REVEAL ANIMATION ========== */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========== ABOUT BLOCK ========== */
+.about-block {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 4rem;
+    align-items: center;
+    margin-bottom: 6rem;
+}
+.about-text h2 { margin-bottom: 1.5rem; }
+.about-text p { color: var(--text-muted); margin-bottom: 1rem; }
+
+.founder-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+.founder-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+.founder-photo-wrap { margin-bottom: 1rem; }
+.founder-photo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #C8964A;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+.founder-info h4 { color: var(--primary); margin-bottom: 0.5rem; font-size: 1rem; }
+.founder-info p { font-size: 0.85rem; color: var(--text-muted); }
+
+/* ========== BENEFITS ========== */
+.benefits-block { margin-bottom: 6rem; }
+.block-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 2.5rem;
+    color: var(--primary);
+}
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+.benefit-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+    border: 1px solid var(--border);
+    transition: all var(--transition);
+}
+.benefit-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+.benefit-icon { font-size: 2rem; margin-bottom: 1rem; }
+.benefit-card h4 { font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--primary); }
+.benefit-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ========== ORG CHART ========== */
+.org-block { margin-bottom: 6rem; }
+.org-chart { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.org-node {
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition);
+    min-width: 160px;
+}
+.org-node:hover, .org-node.top:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    background: var(--primary);
+    color: var(--white);
+}
+.org-node:hover h4, .org-node:hover small, .org-node:hover .org-click { color: var(--white); }
+.org-node.top {
+    border-color: var(--accent);
+    background: var(--primary);
+    color: var(--white);
+    min-width: 220px;
+}
+.org-node.top h4, .org-node.top small { color: var(--white); }
+.org-avatar { font-size: 2rem; margin-bottom: 0.5rem; }
+.org-node h4 { font-size: 0.9rem; margin-bottom: 0.2rem; }
+.org-node small { font-size: 0.75rem; color: var(--text-muted); display: block; }
+.org-node.top small { color: rgba(255,255,255,0.7); }
+.org-click { font-size: 0.7rem; color: var(--accent); font-weight: 600; display: block; margin-top: 0.5rem; }
+.org-node.top .org-click { color: var(--accent-light); }
+.org-line { width: 2px; height: 40px; background: var(--border); }
+.org-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ========== VALUES ========== */
+.values-block { margin-bottom: 6rem; }
+.values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.value-card {
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition);
+}
+.value-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transform: scaleX(0);
+    transition: transform var(--transition);
+    transform-origin: left;
+}
+.value-card:hover::before { transform: scaleX(1); }
+.value-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.value-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--bg-alt);
+    line-height: 1;
+    margin-bottom: 1rem;
+    transition: color var(--transition);
+}
+.value-card:hover .value-num { color: var(--accent); opacity: 0.3; }
+.value-card h4 { font-size: 1.1rem; color: var(--primary); margin-bottom: 0.75rem; }
+.value-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+/* ========== VISI MISI ========== */
+.visi-block { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2rem; margin-bottom: 6rem; }
+.visi-card, .misi-card {
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+}
+.visi-card { background: var(--primary); color: var(--white); }
+.misi-card { background: var(--card-bg); }
+.visi-card h3, .misi-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: var(--accent-light);
+}
+.misi-card h3 { color: var(--primary); }
+.visi-card p { color: rgba(255,255,255,0.85); font-size: 1rem; line-height: 1.8; }
+.misi-card ol { padding-left: 1.4rem; }
+.misi-card li { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem; line-height: 1.6; }
+
+/* ========== DOCS ========== */
+.docs-block { margin-bottom: 2rem; }
+.docs-grid { display: flex; flex-direction: column; gap: 1rem; }
+.doc-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition);
+}
+.doc-item:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+.doc-icon { font-size: 1.8rem; flex-shrink: 0; }
+.doc-item div { flex: 1; }
+.doc-item h4 { font-size: 0.95rem; color: var(--primary); margin-bottom: 0.2rem; }
+.doc-item p { font-size: 0.8rem; color: var(--text-muted); }
+.doc-btn {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    color: var(--primary);
+}
+.doc-btn:hover { background: var(--primary); color: var(--white); border-color: var(--primary); }
+
+/* ========== CAPABILITIES ========== */
+.capabilities {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-bottom: 6rem;
+}
+.cap-item {
+    position: relative;
+    padding-top: 1.5rem;
+}
+.cap-bar {
+    position: absolute;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 2px;
+    transition: width 1s ease;
+}
+.cap-item.visible .cap-bar { width: 100%; }
+.cap-item h4 { font-size: 1rem; color: var(--primary); margin-bottom: 0.75rem; }
+.cap-item p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ========== POLI ========== */
+.poli-section { margin-bottom: 4rem; }
+.poli-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.poli-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition);
+}
+.poli-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transform: scaleX(0);
+    transition: transform var(--transition);
+    transform-origin: left;
+}
+.poli-card:hover::after { transform: scaleX(1); }
+.poli-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); border-color: transparent; }
+.poli-card.featured {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+.poli-card.featured h3, .poli-card.featured p { color: var(--white); }
+.poli-card.featured p { opacity: 0.8; }
+.poli-card.featured .poli-more { color: var(--accent-light); }
+.poli-icon { font-size: 2.5rem; margin-bottom: 1.5rem; }
+.poli-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--bg-alt);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+.poli-card.featured .poli-num { color: rgba(255,255,255,0.1); }
+.poli-card h3 { font-size: 1.4rem; margin-bottom: 0.75rem; color: var(--primary); }
+.poli-card p { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6; }
+.poli-more { font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+
+/* ========== PROLANIS ========== */
+.prolanis-block { margin-top: 2rem; }
+.prolanis-inner {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: var(--radius);
+    padding: 4rem;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+.prolanis-inner::before {
+    content: 'PROLANIS';
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.04);
+    pointer-events: none;
+}
+.prolanis-badge {
+    display: inline-block;
+    background: var(--accent);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+.prolanis-inner h3 { font-size: 2rem; margin-bottom: 1rem; }
+.prolanis-inner p { max-width: 560px; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 2rem; }
+
+/* ========== CONTACT ========== */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: start;
+}
+.contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 1.2rem;
+    background: var(--card-bg);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    transition: all var(--transition);
+}
+.contact-item:hover { border-color: var(--accent); transform: translateX(4px); }
+.ci-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+.contact-item h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 0.3rem; }
+.contact-item p { font-size: 0.95rem; color: var(--text); }
+.contact-item a { color: var(--primary); font-weight: 500; }
+.contact-item a:hover { color: var(--accent); }
+
+.hours-bar {
+    position: relative;
+    height: 6px;
+    background: var(--bg-alt);
+    border-radius: 3px;
+    margin-top: 0.75rem;
+    overflow: hidden;
+}
+.hours-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 3px;
+    transition: width 1s ease;
+}
+.hours-label { display: none; }
+
+.map-wrap {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+.map-wrap iframe { display: block; }
+.map-cta { padding: 1.2rem; text-align: center; background: var(--card-bg); }
+
+/* ========== RATINGS ========== */
+.ratings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+.rating-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2rem;
+    border: 1px solid var(--border);
+    transition: all var(--transition);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.rating-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+.rating-card.featured {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+.rating-card.featured blockquote { color: rgba(255,255,255,0.85); }
+.rating-card.featured strong { color: var(--white); }
+.rating-card.featured span { color: rgba(255,255,255,0.6); }
+.rating-stars { color: var(--accent); font-size: 1rem; letter-spacing: 2px; }
+.rating-card.featured .rating-stars { color: var(--accent-light); }
+.rating-card blockquote {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-style: italic;
+    flex: 1;
+}
+.rater-info { display: flex; align-items: center; gap: 1rem; }
+.rater-avatar { font-size: 1.8rem; }
+.rater-info strong { display: block; font-size: 0.9rem; color: var(--primary); }
+.rating-card.featured .rater-info strong { color: var(--white); }
+.rater-info span { font-size: 0.75rem; color: var(--text-muted); }
+
+/* ========== CAREERS ========== */
+.jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    margin-bottom: 4rem;
+}
+.job-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.2rem;
+    cursor: pointer;
+    transition: all var(--transition);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+}
+.job-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.job-icon { font-size: 2.2rem; }
+.job-card h4 { font-size: 0.9rem; color: var(--primary); }
+.job-tag {
+    display: inline-block;
+    background: var(--bg-alt);
+    color: var(--primary);
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+.job-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+.btn-sm {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--white);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all var(--transition);
+    margin-top: auto;
+}
+.btn-sm:hover { background: var(--accent); }
+
+/* SELECTION FLOW */
+.selection-flow { margin-bottom: 5rem; }
+.flow-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    max-width: 160px;
+}
+.step-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all var(--transition);
+}
+.flow-step:hover .step-circle { background: var(--accent); transform: scale(1.1); }
+.step-label { font-weight: 600; font-size: 0.9rem; color: var(--primary); }
+.step-desc { font-size: 0.75rem; color: var(--text-muted); }
+.flow-arrow { font-size: 1.5rem; color: var(--accent); flex-shrink: 0; }
+
+/* APPLY FORM */
+.apply-form-block {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 3rem;
+    border: 1px solid var(--border);
+    margin-bottom: 4rem;
+}
+.form-intro { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 2rem; }
+.apply-form { display: flex; flex-direction: column; gap: 1.5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    background: var(--bg);
+    color: var(--text);
+    transition: border-color var(--transition);
+    outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--primary); background: var(--white); }
+
+.upload-group .upload-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.upload-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem;
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+.upload-label:hover { border-color: var(--primary); color: var(--primary); background: var(--bg-alt); }
+.upload-label.has-file { border-color: var(--primary); background: rgba(26,74,58,0.05); color: var(--primary); }
+.upload-icon { font-size: 1.5rem; }
+
+.form-submit { text-align: center; padding-top: 1rem; }
+.form-note { font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; }
+.form-note a { color: var(--primary); font-weight: 600; }
+.form-note a:hover { color: var(--accent); }
+
+.form-success {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+.success-icon { font-size: 4rem; margin-bottom: 1rem; }
+.form-success h3 { font-size: 1.8rem; color: var(--primary); margin-bottom: 0.75rem; }
+.form-success p { color: var(--text-muted); }
+
+/* HR CONTACT */
+.hr-contact {
+    text-align: center;
+    padding: 3rem;
+    background: var(--primary);
+    border-radius: var(--radius);
+    color: var(--white);
+}
+.hr-contact h4 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--white); font-family: 'Playfair Display', serif; }
+.hr-contact p { color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; }
+.hr-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-wa {
+    display: inline-block;
+    background: #25d366;
+    color: var(--white);
+    padding: 12px 28px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all var(--transition);
+}
+.btn-wa:hover { background: #1dbb59; color: var(--white); transform: translateY(-2px); }
+
+/* ========== FOOTER ========== */
+.footer {
+    background: var(--text);
+    color: rgba(255,255,255,0.7);
+    padding: 4rem 0 0;
+}
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+}
+.footer-brand .logo-mark { background: var(--accent); margin-bottom: 1rem; }
+.footer-brand p { color: rgba(255,255,255,0.9); font-weight: 600; margin-bottom: 0.3rem; }
+.footer-brand small { font-size: 0.8rem; }
+.footer-links { display: flex; flex-direction: column; gap: 0.75rem; }
+.footer-links a { color: rgba(255,255,255,0.6); font-size: 0.9rem; transition: color var(--transition); }
+.footer-links a:hover { color: var(--accent-light); }
+.footer-contact p { font-size: 0.85rem; margin-bottom: 0.5rem; }
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 1.5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+}
+
+/* ========== MODAL ========== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition);
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-box {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 3rem;
+    max-width: 560px;
+    width: 100%;
+    position: relative;
+    transform: translateY(20px) scale(0.97);
+    transition: transform var(--transition);
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.modal-overlay.open .modal-box { transform: translateY(0) scale(1); }
+.modal-close {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    background: var(--bg-alt);
+    border: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all var(--transition);
+    color: var(--text);
+}
+.modal-close:hover { background: var(--text); color: var(--white); }
+.modal-content h3 { font-size: 1.5rem; color: var(--primary); margin-bottom: 1rem; font-family: 'Playfair Display', serif; }
+.modal-content p { color: var(--text-muted); line-height: 1.7; margin-bottom: 0.75rem; font-size: 0.9rem; }
+.modal-content ul { padding-left: 1.4rem; }
+.modal-content li { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.4rem; line-height: 1.6; }
+.modal-content .modal-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+.modal-content strong { color: var(--primary); }
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+    .benefits-grid, .capabilities { grid-template-columns: repeat(2, 1fr); }
+    .about-block { grid-template-columns: 1fr; }
+    .founder-card { max-width: 400px; }
+    .jobs-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .burger { display: flex; }
+
+    .hero-title { font-size: 2.6rem; }
+    .section { padding: 5rem 0; }
+
+    .benefits-grid { grid-template-columns: 1fr 1fr; }
+    .values-grid { grid-template-columns: 1fr; }
+    .org-row { gap: 0.75rem; }
+    .org-node { min-width: 130px; }
+    .visi-block { grid-template-columns: 1fr; }
+    .poli-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .ratings-grid { grid-template-columns: 1fr; }
+    .jobs-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-row { grid-template-columns: 1fr; }
+    .upload-group .upload-grid { grid-template-columns: repeat(2, 1fr); }
+    .flow-steps { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 1rem; }
+    .stat strong { font-size: 1.5rem; }
+    .prolanis-inner { padding: 2rem; }
+    .apply-form-block { padding: 1.5rem; }
+}
+
+@media (max-width: 480px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    .jobs-grid { grid-template-columns: 1fr 1fr; }
+    .hero-actions { flex-direction: column; align-items: center; }
+    .modal-box { padding: 1.5rem; }
+}
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="/" class="nav-logo">
+            <div class="logo-mark">
+                <img src="logo.jpg" alt="Logo Mitra Mulya">
+            </div>
+            <span class="logo-text">Mitra Mulya</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#who-we-are" class="nav-link" data-tab="who-we-are">Who We Are</a></li>
+            <li><a href="#what-we-do" class="nav-link" data-tab="what-we-do">What We Do</a></li>
+            <li><a href="#contact" class="nav-link" data-tab="contact">Contact</a></li>
+            <li><a href="#ratings" class="nav-link" data-tab="ratings">Our Team</a></li>
+            <li><a href="#careers" class="nav-link nav-cta" data-tab="careers">Bergabung</a></li>
+        </ul>
+        <button class="burger" id="burgerBtn" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+    <ul>
+        <li><a href="#who-we-are" class="mobile-link">Who We Are</a></li>
+        <li><a href="#what-we-do" class="mobile-link">What We Do</a></li>
+        <li><a href="#contact" class="mobile-link">Contact & Location</a></li>
+        <li><a href="#ratings" class="mobile-link">Our Team</a></li>
+        <li><a href="#careers" class="mobile-link">Bergabung</a></li>
+    </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="hero-bg">
+        <div class="hero-orb orb-1"></div>
+        <div class="hero-orb orb-2"></div>
+        <div class="hero-grid"></div>
+    </div>
+    <div class="hero-inner">
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Sejak 13 September 2004 · Bandung
+        </div>
+        <h1 class="hero-title">
+            Kesehatan Anda<br>
+            <em>Prioritas Kami</em>
+        </h1>
+        <p class="hero-sub">
+            Klinik Pratama Mitra Mulya hadir dengan pelayanan bermutu, terjangkau, dan berkesinambungan — membangun kepercayaan bersama masyarakat Bandung sejak dua dekade.
+        </p>
+        <div class="hero-actions">
+            <a href="#what-we-do" class="btn-primary">Layanan Kami</a>
+            <a href="#contact" class="btn-ghost">Hubungi Kami →</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><strong>20+</strong><span>Tahun Pengalaman</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><strong>3</strong><span>Poli Layanan</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><strong>∞</strong><span>Kepercayaan Pasien</span></div>
+        </div>
+    </div>
+    <div class="hero-scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+
+<!-- ===== TAB 1: WHO WE ARE ===== -->
+<section class="section" id="who-we-are">
+    <div class="section-label">01 / Who We Are</div>
+
+    <!-- About -->
+    <div class="about-block container">
+        <div class="about-text reveal">
+            <h2 class="section-title">Tentang<br><em>Klinik Mitra Mulya</em></h2>
+            <p>Klinik Pratama Mitra Mulya berdiri sejak <strong>13 September 2004</strong> di Bandung dengan mengedepankan pelayanan kesehatan yang bermutu, berkualitas, dan berkesinambungan bagi masyarakat.</p>
+            <p><strong>Dengan mengedepankan nilai kejujuran, keramahan, dan pelayanan sepenuh hati,</strong> kami berupaya menciptakan pengalaman layanan kesehatan yang berkualitas serta membangun kepercayaan jangka panjang dengan pasien dan keluarga.</p>
+        </div>
+        <div class="founder-card reveal">
+            <div class="founder-photo-wrap">
+                <img src="founder.jpeg" alt="Founder Klinik Mitra Mulya" class="founder-photo">
+            </div>
+            <div class="founder-info">
+                <h4>Founder Klinik Mitra Mulya</h4>
+                <p>Visioner di balik pelayanan kesehatan yang hangat dan terpercaya di Bandung sejak 2004.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Benefits / Why Join -->
+    <div class="benefits-block container reveal">
+        <h3 class="block-title">Mengapa Bergabung Bersama Kami?</h3>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🤝</div>
+                <h4>Lingkungan Kolaboratif</h4>
+                <p>Budaya kerja yang saling mendukung dan menghargai setiap anggota tim.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">📈</div>
+                <h4>Pengembangan Karir</h4>
+                <p>Kesempatan untuk terus berkembang melalui pelatihan dan pengalaman langsung.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🌿</div>
+                <h4>Work-Life Balance</h4>
+                <p>Jam kerja terstruktur, hak cuti, dan lingkungan kerja yang sehat dan nyaman.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💛</div>
+                <h4>Budaya Kekeluargaan</h4>
+                <p>Suasana kerja yang hangat — bukan sekadar rekan, tapi keluarga besar Mitra Mulya.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Org Structure -->
+    <div class="org-block container reveal">
+        <h3 class="block-title">Struktur Organisasi</h3>
+        <div class="org-chart">
+            <div class="org-node top" data-modal="direktur">
+                <div class="org-avatar">👩‍⚕️</div>
+                <h4>Direktur / Founder</h4>
+                <small>Klinik Pratama Mitra Mulya</small>
+                <span class="org-click">Klik untuk info</span>
+            </div>
+            <div class="org-line"></div>
+            <div class="org-row">
+                <div class="org-node" data-modal="dokter-umum">
+                    <div class="org-avatar">👨‍⚕️</div>
+                    <h4>Dokter Umum</h4>
+                    <small>Poli Umum</small>
+                    <span class="org-click">Klik untuk info</span>
+                </div>
+                <div class="org-node" data-modal="dokter-gigi">
+                    <div class="org-avatar">🦷</div>
+                    <h4>Dokter Gigi</h4>
+                    <small>Poli Gigi</small>
+                    <span class="org-click">Klik untuk info</span>
+                </div>
+                <div class="org-node" data-modal="bidan">
+                    <div class="org-avatar">👶</div>
+                    <h4>Bidan / Perawat KIA</h4>
+                    <small>Poli KIA</small>
+                    <span class="org-click">Klik untuk info</span>
+                </div>
+                <div class="org-node" data-modal="admin">
+                    <div class="org-avatar">🗂️</div>
+                    <h4>Staff Administrasi</h4>
+                    <small>Front Office & Rekam Medis</small>
+                    <span class="org-click">Klik untuk info</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Values -->
+    <div class="values-block container reveal">
+        <h3 class="block-title">Nilai-Nilai Kami</h3>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-num">01</div>
+                <h4>Kejujuran</h4>
+                <p>Menjunjung tinggi kejujuran dalam setiap tindakan, komunikasi, dan pelayanan untuk membangun kepercayaan pasien serta kerja sama tim yang kuat.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-num">02</div>
+                <h4>Keramahan</h4>
+                <p>Memberikan pelayanan yang ramah, sopan, dan penuh senyum sehingga setiap pasien merasa dihargai, didengar, dan dilayani dengan baik.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-num">03</div>
+                <h4>Aman & Nyaman</h4>
+                <p>Menciptakan lingkungan pelayanan yang aman, bersih, dan nyaman agar pasien memperoleh pengalaman berobat yang positif dan terpercaya.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visi Misi -->
+    <div class="visi-block container reveal">
+        <div class="visi-card">
+            <h3>Visi</h3>
+            <p>Klinik yang memberikan pelayanan kesehatan bermutu, terjangkau dan berkesinambungan.</p>
+        </div>
+        <div class="misi-card">
+            <h3>Misi</h3>
+            <ol>
+                <li>Menyelenggarakan pelayanan kesehatan.</li>
+                <li>Menyelenggarakan pelayanan yang bermutu dari berbagai aspek.</li>
+                <li>Mengupayakan pelayanan yang terjangkau oleh masyarakat.</li>
+                <li>Memberi solusi kebutuhan kesehatan pasien.</li>
+                <li>Memberikan pelayanan dengan rasa kekeluargaan dan berkelanjutan.</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Dokumen & Kebijakan -->
+    <div class="docs-block container reveal">
+        <h3 class="block-title">Dokumen & Kebijakan Tata Kelola</h3>
+        <div class="docs-grid">
+            <div class="doc-item">
+                <div class="doc-icon">📜</div>
+                <div>
+                    <h4>Sertifikat Pendirian</h4>
+                    <p>Dokumen resmi pendirian Klinik Pratama Mitra Mulya sejak 13 September 2004.</p>
+                </div>
+                <button class="doc-btn">Lihat</button>
+            </div>
+            <div class="doc-item">
+                <div class="doc-icon">📋</div>
+                <div>
+                    <h4>Peraturan Klinik</h4>
+                    <p>Tata tertib dan aturan operasional yang berlaku di lingkungan klinik.</p>
+                </div>
+                <button class="doc-btn">Lihat</button>
+            </div>
+            <div class="doc-item">
+                <div class="doc-icon">⚖️</div>
+                <div>
+                    <h4>Kode Etik</h4>
+                    <p>Pedoman etika profesional bagi seluruh tenaga kesehatan dan staf klinik.</p>
+                </div>
+                <button class="doc-btn">Lihat</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== TAB 2: WHAT WE DO ===== -->
+<section class="section section-alt" id="what-we-do">
+    <div class="section-label">02 / What We Do</div>
+
+    <div class="container">
+        <h2 class="section-title reveal">Apa yang<br><em>Kami Lakukan</em></h2>
+        <p class="section-intro reveal">Di tengah perkembangan industri kesehatan yang semakin pesat, Klinik Mitra Mulya berkomitmen untuk terus berinovasi dan menjalin kolaborasi dalam memberikan layanan kesehatan yang mengutamakan keselamatan serta kenyamanan pasien.</p>
+    </div>
+
+    <!-- Capabilities -->
+    <div class="capabilities container reveal">
+        <div class="cap-item">
+            <div class="cap-bar"></div>
+            <h4>Pelayanan Prima</h4>
+            <p>Setiap pasien diperlakukan dengan penuh hormat, empati, dan perhatian personal.</p>
+        </div>
+        <div class="cap-item">
+            <div class="cap-bar"></div>
+            <h4>Diagnosis Akurat</h4>
+            <p>Pemeriksaan menyeluruh dengan pendekatan medis yang terstandarisasi dan tepat.</p>
+        </div>
+        <div class="cap-item">
+            <div class="cap-bar"></div>
+            <h4>Edukasi Pasien</h4>
+            <p>Kami tak hanya mengobati — kami mendidik pasien untuk hidup lebih sehat.</p>
+        </div>
+        <div class="cap-item">
+            <div class="cap-bar"></div>
+            <h4>Layanan Berkelanjutan</h4>
+            <p>Membangun hubungan jangka panjang antara dokter, pasien, dan keluarga.</p>
+        </div>
+    </div>
+
+    <!-- Poli Cards -->
+    <div class="poli-section container reveal">
+        <h3 class="block-title">Bagian-Bagian di Klinik</h3>
+        <div class="poli-grid">
+            <div class="poli-card" data-modal="poli-umum">
+                <div class="poli-icon">🏥</div>
+                <div class="poli-num">01</div>
+                <h3>Poli Umum</h3>
+                <p>Pemeriksaan kesehatan, konsultasi medis, dan tindakan medis dasar.</p>
+                <span class="poli-more">Selengkapnya →</span>
+            </div>
+            <div class="poli-card featured" data-modal="poli-gigi">
+                <div class="poli-icon">🦷</div>
+                <div class="poli-num">02</div>
+                <h3>Poli Gigi</h3>
+                <p>Pemeriksaan dan perawatan kesehatan gigi dan mulut secara menyeluruh.</p>
+                <span class="poli-more">Selengkapnya →</span>
+            </div>
+            <div class="poli-card" data-modal="poli-kia">
+                <div class="poli-icon">👶</div>
+                <div class="poli-num">03</div>
+                <h3>Poli KIA</h3>
+                <p>Kesehatan ibu dan anak, KB, imunisasi dasar, dan pemantauan tumbuh kembang.</p>
+                <span class="poli-more">Selengkapnya →</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROLANIS -->
+    <div class="prolanis-block container reveal">
+        <div class="prolanis-inner">
+            <div class="prolanis-badge">Program Pemerintah</div>
+            <h3>PROLANIS</h3>
+            <p>Program Pengelolaan Penyakit Kronis — dirancang untuk membantu peserta penderita penyakit kronis mencapai kualitas hidup yang optimal serta mencegah timbulnya komplikasi.</p>
+            <a href="#contact" class="btn-primary small">Tanya Lebih Lanjut</a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== TAB 3: CONTACT & LOCATION ===== -->
+<section class="section" id="contact">
+    <div class="section-label">03 / Contact & Location</div>
+    <div class="container">
+        <h2 class="section-title reveal">Temukan<br><em>Kami di Sini</em></h2>
+        <div class="contact-grid">
+            <div class="contact-info reveal">
+                <div class="contact-item">
+                    <div class="ci-icon">📍</div>
+                    <div>
+                        <h4>Alamat</h4>
+                        <p>Jl. AH. Nasution No.20, Cipadung Kidul, Kec. Panyileukan, Kota Bandung, Jawa Barat 40614</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="ci-icon">📞</div>
+                    <div>
+                        <h4>Telepon</h4>
+                        <p><a href="tel:02263163346">(022) 63163346</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="ci-icon">💬</div>
+                    <div>
+                        <h4>WhatsApp</h4>
+                        <p><a href="https://wa.me/6281312868381" target="_blank">081312868381</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="ci-icon">📸</div>
+                    <div>
+                        <h4>Instagram</h4>
+                        <p><a href="https://instagram.com/mitramulya.mio" target="_blank">@mitramulya.mio</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="ci-icon">🕐</div>
+                    <div>
+                        <h4>Jam Operasional</h4>
+                        <p><strong>Hari Senin - Sabtu</strong> · 09.00 – 19.00 WIB</p>
+                        <div class="hours-bar">
+                            <div class="hours-fill" id="hoursFill"></div>
+                            <span class="hours-label" id="hoursLabel">–</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="map-wrap reveal">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.5!2d107.7!3d-6.93!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sJl.+AH.+Nasution+No.20+Bandung!5e0!3m2!1sen!2sid!4v1"
+                    width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                <div class="map-cta">
+                    <a href="https://maps.google.com/?q=Jl.+AH.+Nasution+No.20+Bandung" target="_blank" class="btn-primary small">Buka di Google Maps</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== TAB 4: RATINGS / TEAM ===== -->
+<section class="section section-alt" id="ratings">
+    <div class="section-label">04 / Our Team</div>
+    <div class="container">
+        <h2 class="section-title reveal">Kata Mereka<br><em>yang Bergabung</em></h2>
+        <p class="section-intro reveal">Testimoni nyata dari para staf dan tenaga kesehatan yang menjadi bagian dari keluarga besar Klinik Mitra Mulya.</p>
+
+        <div class="ratings-grid reveal">
+            <div class="rating-card">
+                <div class="rating-stars">★★★★★</div>
+                <blockquote>"Bekerja di sini terasa seperti bersama keluarga. Lingkungannya sangat suportif dan pasiennya ramah-ramah."</blockquote>
+                <div class="rater-info">
+                    <div class="rater-avatar">👩‍⚕️</div>
+                    <div>
+                        <strong>Nama Perawat</strong>
+                        <span>Perawat · Poli Umum</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rating-card featured">
+                <div class="rating-stars">★★★★★</div>
+                <blockquote>"Saya bangga bisa berkontribusi pada kesehatan masyarakat. Manajemen sangat perhatian terhadap perkembangan staf."</blockquote>
+                <div class="rater-info">
+                    <div class="rater-avatar">👨‍⚕️</div>
+                    <div>
+                        <strong>Nama Dokter</strong>
+                        <span>Dokter Umum · Poli Umum</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rating-card">
+                <div class="rating-stars">★★★★★</div>
+                <blockquote>"Jadwal kerja yang fleksibel dan rekan-rekan yang kompak membuat saya betah bekerja di sini selama bertahun-tahun."</blockquote>
+                <div class="rater-info">
+                    <div class="rater-avatar">👶</div>
+                    <div>
+                        <strong>Nama Bidan</strong>
+                        <span>Bidan · Poli KIA</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rating-card">
+                <div class="rating-stars">★★★★☆</div>
+                <blockquote>"Tempat yang tepat untuk mengembangkan kemampuan administrasi medis. Banyak ilmu yang bisa saya pelajari di sini."</blockquote>
+                <div class="rater-info">
+                    <div class="rater-avatar">🗂️</div>
+                    <div>
+                        <strong>Nama Staff</strong>
+                        <span>Staff Administrasi · Front Office</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rating-card">
+                <div class="rating-stars">★★★★★</div>
+                <blockquote>"Sebagai dokter gigi, saya merasa dihargai dan diberi kebebasan untuk memberikan pelayanan terbaik bagi pasien."</blockquote>
+                <div class="rater-info">
+                    <div class="rater-avatar">🦷</div>
+                    <div>
+                        <strong>Nama Dokter Gigi</strong>
+                        <span>Dokter Gigi · Poli Gigi</span>
+                    </div>
+                </div>
+            </div>
+            <div class="rating-card">
+                <div class="rating-stars">★★★★★</div>
+                <blockquote>"Budaya kerja yang jujur dan ramah membuat setiap hari terasa bermakna. Klinik ini benar-benar peduli pada stafnya."</blockquote>
+                <div class="rater-info">
+                    <div class="rater-avatar">💊</div>
+                    <div>
+                        <strong>Nama Apoteker</strong>
+                        <span>Apoteker · Farmasi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== TAB 5: CAREERS ===== -->
+<section class="section" id="careers">
+    <div class="section-label">05 / Bergabung</div>
+    <div class="container">
+        <h2 class="section-title reveal">Bergabunglah<br><em>Bersama Kami</em></h2>
+        <p class="section-intro reveal">Temukan posisi pekerjaan yang sesuai dengan minat dan kemampuanmu di Klinik Pratama Mitra Mulya. Kami membuka kesempatan bagi individu yang siap berkembang dan memberikan pelayanan terbaik bagi pasien.</p>
+
+        <!-- Posisi -->
+        <div class="jobs-grid reveal">
+            <div class="job-card" data-modal="job-perawat">
+                <div class="job-icon">👩‍⚕️</div>
+                <h4>Perawat</h4>
+                <span class="job-tag">Full Time</span>
+                <p>Memberikan asuhan keperawatan kepada pasien di Poli Umum.</p>
+                <button class="btn-sm">Lihat Detail</button>
+            </div>
+            <div class="job-card" data-modal="job-bidan">
+                <div class="job-icon">👶</div>
+                <h4>Bidan</h4>
+                <span class="job-tag">Full Time</span>
+                <p>Melayani ibu hamil, ibu bersalin, dan kesehatan anak di Poli KIA.</p>
+                <button class="btn-sm">Lihat Detail</button>
+            </div>
+            <div class="job-card" data-modal="job-admin">
+                <div class="job-icon">🗂️</div>
+                <h4>Staff Administrasi</h4>
+                <span class="job-tag">Full Time</span>
+                <p>Mengelola pendaftaran pasien, rekam medis, dan administrasi klinik.</p>
+                <button class="btn-sm">Lihat Detail</button>
+            </div>
+            <div class="job-card" data-modal="job-rekam">
+                <div class="job-icon">📋</div>
+                <h4>Rekam Medis</h4>
+                <span class="job-tag">Full Time</span>
+                <p>Mengelola dokumen dan data medis pasien secara akurat dan terstruktur.</p>
+                <button class="btn-sm">Lihat Detail</button>
+            </div>
+            <div class="job-card" data-modal="job-apoteker">
+                <div class="job-icon">💊</div>
+                <h4>Apoteker</h4>
+                <span class="job-tag">Full Time</span>
+                <p>Pengelolaan dan distribusi obat-obatan serta konsultasi farmasi.</p>
+                <button class="btn-sm">Lihat Detail</button>
+            </div>
+        </div>
+
+        <!-- Alur Seleksi -->
+        <div class="selection-flow reveal">
+            <h3 class="block-title">Alur Seleksi</h3>
+            <div class="flow-steps">
+                <div class="flow-step">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Seleksi Administrasi</div>
+                    <div class="step-desc">Verifikasi kelengkapan dokumen lamaran</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Interview</div>
+                    <div class="step-desc">Wawancara dengan tim HR</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Tes Kemampuan</div>
+                    <div class="step-desc">Uji kompetensi sesuai posisi</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">Pengumuman</div>
+                    <div class="step-desc">Hasil seleksi disampaikan via email/WA</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Pendaftaran -->
+        <div class="apply-form-block reveal" id="applyForm">
+            <h3 class="block-title">Formulir Pendaftaran</h3>
+            <p class="form-intro">Isi data diri dengan lengkap. Semua kolom bertanda <span style="color:var(--accent)">*</span> wajib diisi.</p>
+            <form class="apply-form" id="careerForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nama Lengkap *</label>
+                        <input type="text" name="nama" placeholder="Nama sesuai KTP" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nomor HP *</label>
+                        <input type="tel" name="phone" placeholder="08xxxxxxxxxx" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" name="email" placeholder="email@contoh.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Posisi yang Dilamar *</label>
+                        <select name="posisi" required>
+                            <option value="">Pilih Posisi</option>
+                            <option>Perawat</option>
+                            <option>Bidan</option>
+                            <option>Staff Administrasi</option>
+                            <option>Rekam Medis</option>
+                            <option>Apoteker</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group full">
+                    <label>Alamat *</label>
+                    <textarea name="alamat" rows="2" placeholder="Alamat lengkap" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Pendidikan Terakhir *</label>
+                        <select name="pendidikan" required>
+                            <option value="">Pilih Pendidikan</option>
+                            <option>D3</option>
+                            <option>D4</option>
+                            <option>S1</option>
+                            <option>S2</option>
+                            <option>Profesi / Spesialis</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group full upload-group">
+                    <label>Upload Dokumen</label>
+                    <div class="upload-grid">
+                        <div class="upload-item">
+                            <label class="upload-label" for="cv">
+                                <span class="upload-icon">📄</span>
+                                <span>CV / Resume</span>
+                                <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" hidden>
+                            </label>
+                        </div>
+                        <div class="upload-item">
+                            <label class="upload-label" for="surat">
+                                <span class="upload-icon">✉️</span>
+                                <span>Surat Lamaran</span>
+                                <input type="file" id="surat" name="surat_lamaran" accept=".pdf,.doc,.docx" hidden>
+                            </label>
+                        </div>
+                        <div class="upload-item">
+                            <label class="upload-label" for="ijazah">
+                                <span class="upload-icon">🎓</span>
+                                <span>Ijazah</span>
+                                <input type="file" id="ijazah" name="ijazah" accept=".pdf,.jpg,.png" hidden>
+                            </label>
+                        </div>
+                        <div class="upload-item">
+                            <label class="upload-label" for="str">
+                                <span class="upload-icon">📜</span>
+                                <span>STR Aktif</span>
+                                <input type="file" id="str" name="str" accept=".pdf,.jpg,.png" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-submit">
+                    <button type="submit" class="btn-primary large">Kirim Lamaran <a href="https://wa.me/6282299585521" target="_blank"></a></button>
+                    <p class="form-note">Atau lamar langsung melalui <a href="https://wa.me/6281312868381?text=Halo, saya tertarik melamar posisi di Klinik Mitra Mulya" target="_blank">WhatsApp HR</a></p>
+                </div>
+            </form>
+            <div class="form-success" id="formSuccess" style="display:none">
+                <div class="success-icon">✅</div>
+                <h3>Lamaran Terkirim!</h3>
+                <p>Terima kasih telah mendaftar. Tim HR kami akan menghubungi kamu dalam 3-5 hari kerja.</p>
+            </div>
+        </div>
+
+        <!-- HR Contact -->
+        <div class="hr-contact reveal">
+            <h4>Masih ada pertanyaan?</h4>
+            <p>Hubungi tim HR/Admin kami untuk informasi lebih lanjut.</p>
+            <div class="hr-btns">
+                <a href="https://wa.me/6281312868381?text=Halo, saya ingin bertanya mengenai lowongan kerja di Klinik Mitra Mulya" target="_blank" class="btn-wa">💬 WhatsApp HR</a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hr@mitramulya.com&su=Lamaran%20Pekerjaan" target="_blank" class="btn-ghost">📧 Email HR</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="logo-mark small">
+                <img src="logo.jpg" alt="Logo Mitra Mulya">
+            </div>
+            <p>Klinik Pratama Mitra Mulya</p>
+            <small>Berdiri sejak 13 September 2004 di Bandung</small>
+        </div>
+        <div class="footer-links">
+            <a href="#who-we-are">Who We Are</a>
+            <a href="#what-we-do">What We Do</a>
+            <a href="#contact">Contact</a>
+            <a href="#careers">Karir</a>
+        </div>
+        <div class="footer-contact">
+            <p>📞 (022) 63163346</p>
+            <p>💬 081312868381</p>
+            <p>📸 @mitramulya.mio</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 Klinik Pratama Mitra Mulya. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box" id="modalBox">
+        <button class="modal-close" id="modalClose">✕</button>
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+</div>
+
+<script>
+/* =============================================
+   KLINIK PRATAMA MITRA MULYA — Main JS
+   ============================================= */
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    // ============ NAVBAR SCROLL ============
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 30);
+    });
+
+    // ============ BURGER MENU ============
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    burgerBtn.addEventListener('click', () => {
+        burgerBtn.classList.toggle('open');
+        mobileMenu.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+            burgerBtn.classList.remove('open');
+            mobileMenu.classList.remove('open');
+        });
+    });
+
+    // ============ ACTIVE NAV LINKS ============
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link[data-tab]');
+
+    function setActiveNav() {
+        let current = '';
+        sections.forEach(sec => {
+            const top = sec.offsetTop - 120;
+            if (window.scrollY >= top) current = sec.id;
+        });
+        navLinks.forEach(l => {
+            l.classList.toggle('active', l.dataset.tab === current);
+        });
+    }
+    window.addEventListener('scroll', setActiveNav, { passive: true });
+
+    // ============ SMOOTH SCROLL ============
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // ============ REVEAL ON SCROLL ============
+    const revealEls = document.querySelectorAll('.reveal, .cap-item');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ============ HOURS BAR ============
+    function updateHoursBar() {
+        const now = new Date();
+        const hour = now.getHours() + now.getMinutes() / 60;
+        const open = 9, close = 19;
+        const fill = document.getElementById('hoursFill');
+        const label = document.getElementById('hoursLabel');
+        if (!fill) return;
+
+        if (hour >= open && hour < close) {
+            const pct = ((hour - open) / (close - open)) * 100;
+            fill.style.width = pct + '%';
+            const remaining = Math.floor(close - hour);
+            label.textContent = `Buka · Tutup ${remaining} jam lagi`;
+        } else {
+            fill.style.width = '0%';
+            label.textContent = 'Tutup saat ini · Buka 09.00 WIB';
+        }
+    }
+    updateHoursBar();
+
+    // ============ MODAL SYSTEM ============
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalContent = document.getElementById('modalContent');
+    const modalClose = document.getElementById('modalClose');
+
+    const modalData = {
+        'direktur': {
+            icon: '👩‍⚕️',
+            title: 'Direktur & Founder',
+            body: `<p><strong>Pemimpin visioner</strong> di balik Klinik Pratama Mitra Mulya sejak 2004.</p>
+                   <p>Mendirikan klinik dengan komitmen kuat untuk memberikan pelayanan kesehatan yang bermutu, terjangkau, dan berkesinambungan bagi masyarakat Bandung.</p>
+                   <p>Di bawah kepemimpinannya, klinik terus berkembang dengan budaya pelayanan yang ramah, jujur, dan berorientasi pada kebutuhan pasien.</p>`
+        },
+        'dokter-umum': {
+            icon: '👨‍⚕️',
+            title: 'Dokter Umum',
+            body: `<p>Tenaga medis utama yang melayani pasien di <strong>Poli Umum</strong>.</p>
+                   <p><strong>Tanggung jawab:</strong></p>
+                   <ul><li>Pemeriksaan dan diagnosis penyakit</li><li>Penulisan resep dan terapi medis</li><li>Konsultasi kesehatan umum</li><li>Tindakan medis dasar</li></ul>
+                   <p>Bekerja dengan pendekatan holistik dan komunikatif agar setiap pasien memahami kondisi kesehatannya.</p>`
+        },
+        'dokter-gigi': {
+            icon: '🦷',
+            title: 'Dokter Gigi',
+            body: `<p>Spesialis kesehatan gigi dan mulut yang melayani di <strong>Poli Gigi</strong>.</p>
+                   <p><strong>Tanggung jawab:</strong></p>
+                   <ul><li>Pemeriksaan kesehatan gigi dan mulut</li><li>Penanganan karies, gigi berlubang, dan infeksi</li><li>Pencabutan dan perawatan saluran akar</li><li>Edukasi kebersihan gigi</li></ul>
+                   <p>Melayani dengan pendekatan ramah agar pasien merasa nyaman selama perawatan.</p>`
+        },
+        'bidan': {
+            icon: '👶',
+            title: 'Bidan / Perawat KIA',
+            body: `<p>Tenaga kesehatan yang berdedikasi melayani di <strong>Poli KIA</strong>.</p>
+                   <p><strong>Tanggung jawab:</strong></p>
+                   <ul><li>Pemeriksaan dan pendampingan ibu hamil</li><li>Imunisasi dasar bayi</li><li>Konsultasi KB dan kesehatan reproduksi</li><li>Pemantauan tumbuh kembang anak</li><li>Edukasi gizi ibu dan anak</li></ul>`
+        },
+        'admin': {
+            icon: '🗂️',
+            title: 'Staff Administrasi',
+            body: `<p>Tulang punggung operasional <strong>front office dan rekam medis</strong> klinik.</p>
+                   <p><strong>Tanggung jawab:</strong></p>
+                   <ul><li>Pendaftaran dan penerimaan pasien</li><li>Pengelolaan rekam medis</li><li>Koordinasi jadwal dokter dan poli</li><li>Pelayanan informasi kepada pasien</li><li>Administrasi keuangan dan laporan klinik</li></ul>`
+        },
+        'poli-umum': {
+            icon: '🏥',
+            title: 'Poli Umum',
+            body: `<p>Poli Umum menyediakan layanan komprehensif untuk semua keluhan kesehatan umum.</p>
+                   <p><strong>Layanan yang tersedia:</strong></p>
+                   <ul>
+                     <li>Pemeriksaan kesehatan umum dan vital sign</li>
+                     <li>Konsultasi medis dan diagnosa penyakit</li>
+                     <li>Pengobatan penyakit ringan hingga menengah</li>
+                     <li>Tindakan medis dasar (jahitan, injeksi, nebulisasi)</li>
+                     <li>Surat keterangan sehat & sakit</li>
+                     <li>Rujukan ke fasilitas kesehatan lanjutan</li>
+                   </ul>
+                   <p>Dilayani oleh <strong>dokter umum berpengalaman</strong> dengan pendekatan yang hangat dan profesional.</p>`
+        },
+        'poli-gigi': {
+            icon: '🦷',
+            title: 'Poli Gigi',
+            body: `<p>Poli Gigi hadir untuk menjaga kesehatan gigi dan mulut Anda dengan pelayanan yang nyaman dan komunikatif.</p>
+                   <p><strong>Layanan yang tersedia:</strong></p>
+                   <ul>
+                     <li>Konsultasi dan pemeriksaan gigi</li>
+                     <li>Penambalan gigi (komposit & amalgam)</li>
+                     <li>Pencabutan gigi anak & dewasa</li>
+                     <li>Perawatan saluran akar (PSA)</li>
+                     <li>Scaling / pembersihan karang gigi</li>
+                     <li>Penanganan gigi berlubang dan abses</li>
+                   </ul>
+                   <p>Kami mengutamakan kenyamanan pasien dengan pendekatan yang ramah dan minim rasa sakit.</p>`
+        },
+        'poli-kia': {
+            icon: '👶',
+            title: 'Poli KIA (Kesehatan Ibu dan Anak)',
+            body: `<p>Poli KIA mendukung kesehatan ibu dan anak secara menyeluruh dan berkelanjutan.</p>
+                   <p><strong>Layanan yang tersedia:</strong></p>
+                   <ul>
+                     <li>Pemeriksaan kehamilan (ANC)</li>
+                     <li>Konsultasi kesehatan ibu dan anak</li>
+                     <li>Pemantauan tumbuh kembang anak</li>
+                     <li>Imunisasi dasar lengkap bayi</li>
+                     <li>Layanan Keluarga Berencana (KB)</li>
+                     <li>Edukasi gizi dan kesehatan keluarga</li>
+                   </ul>
+                   <p>Dilayani oleh <strong>bidan dan perawat terlatih</strong> yang penuh empati untuk ibu dan buah hati.</p>`
+        },
+        'job-perawat': {
+            icon: '👩‍⚕️',
+            title: 'Lowongan: Perawat',
+            body: `<p><strong>Tugas & Tanggung Jawab:</strong></p>
+                   <ul>
+                     <li>Memberikan asuhan keperawatan kepada pasien</li>
+                     <li>Membantu dokter dalam tindakan medis</li>
+                     <li>Melakukan observasi dan dokumentasi kondisi pasien</li>
+                     <li>Edukasi kesehatan kepada pasien dan keluarga</li>
+                   </ul>
+                   <p><strong>Kualifikasi:</strong></p>
+                   <ul>
+                     <li>Pendidikan minimal D3 Keperawatan</li>
+                     <li>Memiliki STR aktif</li>
+                     <li>Pengalaman min. 1 tahun (lebih diutamakan)</li>
+                     <li>Komunikatif, empati, dan berorientasi pelayanan</li>
+                   </ul>
+                   <p><strong>Dokumen:</strong> CV, Surat Lamaran, Ijazah, STR Aktif, KTP</p>`
+        },
+        'job-bidan': {
+            icon: '👶',
+            title: 'Lowongan: Bidan',
+            body: `<p><strong>Tugas & Tanggung Jawab:</strong></p>
+                   <ul>
+                     <li>Melayani pemeriksaan ibu hamil dan ibu nifas</li>
+                     <li>Melakukan imunisasi dan pemantauan tumbuh kembang anak</li>
+                     <li>Pelayanan KB dan konsultasi reproduksi</li>
+                     <li>Dokumentasi rekam medis pasien</li>
+                   </ul>
+                   <p><strong>Kualifikasi:</strong></p>
+                   <ul>
+                     <li>Pendidikan minimal D3/D4 Kebidanan</li>
+                     <li>Memiliki STR aktif</li>
+                     <li>Berpengalaman di bidang KIA</li>
+                     <li>Sabar, ramah, dan telaten</li>
+                   </ul>`
+        },
+        'job-admin': {
+            icon: '🗂️',
+            title: 'Lowongan: Staff Administrasi',
+            body: `<p><strong>Tugas & Tanggung Jawab:</strong></p>
+                   <ul>
+                     <li>Pendaftaran dan pelayanan pasien di front desk</li>
+                     <li>Input dan pengelolaan data rekam medis</li>
+                     <li>Koordinasi antar poli dan dokter</li>
+                     <li>Administrasi keuangan dan laporan harian</li>
+                   </ul>
+                   <p><strong>Kualifikasi:</strong></p>
+                   <ul>
+                     <li>Minimal SMA/SMK (diutamakan D3 Administrasi/Kesehatan)</li>
+                     <li>Menguasai MS Office dan komputer dasar</li>
+                     <li>Teliti, cekatan, dan mampu multitasking</li>
+                     <li>Komunikasi yang baik dan ramah</li>
+                   </ul>`
+        },
+        'job-rekam': {
+            icon: '📋',
+            title: 'Lowongan: Rekam Medis',
+            body: `<p><strong>Tugas & Tanggung Jawab:</strong></p>
+                   <ul>
+                     <li>Pengelolaan dan pengarsipan rekam medis pasien</li>
+                     <li>Input data medis ke sistem informasi klinik</li>
+                     <li>Menjaga kerahasiaan data medis pasien</li>
+                     <li>Pelaporan statistik kesehatan</li>
+                   </ul>
+                   <p><strong>Kualifikasi:</strong></p>
+                   <ul>
+                     <li>Minimal D3 Rekam Medis dan Informasi Kesehatan</li>
+                     <li>Memahami ICD-10 dan koding diagnosa</li>
+                     <li>Teliti, sistematis, dan menjaga kerahasiaan</li>
+                   </ul>`
+        },
+        'job-apoteker': {
+            icon: '💊',
+            title: 'Lowongan: Apoteker',
+            body: `<p><strong>Tugas & Tanggung Jawab:</strong></p>
+                   <ul>
+                     <li>Pengelolaan dan distribusi obat-obatan klinik</li>
+                     <li>Verifikasi dan dispensing resep dokter</li>
+                     <li>Konsultasi penggunaan obat kepada pasien</li>
+                     <li>Monitoring stok dan kadaluarsa obat</li>
+                   </ul>
+                   <p><strong>Kualifikasi:</strong></p>
+                   <ul>
+                     <li>S1 Farmasi + Profesi Apoteker</li>
+                     <li>Memiliki SIPA aktif</li>
+                     <li>Teliti, bertanggung jawab, dan komunikatif</li>
+                   </ul>`
+        }
+    };
+
+    function openModal(key) {
+        const data = modalData[key];
+        if (!data) return;
+        modalContent.innerHTML = `
+            <span class="modal-icon">${data.icon}</span>
+            <h3>${data.title}</h3>
+            ${data.body}
+        `;
+        modalOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modalOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.org-node[data-modal]').forEach(el => {
+        el.addEventListener('click', () => openModal(el.dataset.modal));
+    });
+    document.querySelectorAll('.poli-card[data-modal]').forEach(el => {
+        el.addEventListener('click', () => openModal(el.dataset.modal));
+    });
+    document.querySelectorAll('.job-card[data-modal]').forEach(el => {
+        el.addEventListener('click', () => openModal(el.dataset.modal));
+    });
+
+    document.querySelectorAll('.doc-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.closest('.doc-item');
+            const title = item.querySelector('h4').textContent;
+            modalContent.innerHTML = `
+                <span class="modal-icon">📄</span>
+                <h3>${title}</h3>
+                <p>Dokumen ini akan segera tersedia. Untuk informasi lebih lanjut, silakan hubungi administrasi klinik.</p>
+                <p><a href="https://wa.me/6281312868381" target="_blank" style="color:var(--primary);font-weight:600">Hubungi Admin →</a></p>
+            `;
+            modalOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+    });
+
+    // ============ UPLOAD FILE FEEDBACK ============
+    document.querySelectorAll('.upload-label input[type="file"]').forEach(input => {
+        input.addEventListener('change', function () {
+            const label = this.closest('.upload-label');
+            const iconEl = label.querySelector('.upload-icon');
+            if (this.files && this.files[0]) {
+                label.classList.add('has-file');
+                iconEl.textContent = '✅';
+                const nameSpan = label.querySelector('span:not(.upload-icon)');
+                const short = this.files[0].name.length > 16
+                    ? this.files[0].name.substring(0, 14) + '…'
+                    : this.files[0].name;
+                nameSpan.textContent = short;
+            }
+        });
+    });
+
+    // ============ FORM SUBMIT ============
+    const careerForm = document.getElementById('careerForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    if (careerForm) {
+        careerForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.textContent = 'Mengirim...';
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                careerForm.style.display = 'none';
+                formSuccess.style.display = 'block';
+                formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 1500);
+        });
+    }
+
+    // ============ STAGGER BENEFITS ============
+    const benefitCards = document.querySelectorAll('.benefit-card, .value-card, .rating-card, .job-card');
+    const staggerObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }, 80 * (entry.target.dataset.index || 0));
+                staggerObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.05 });
+
+    benefitCards.forEach((card, i) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(24px)';
+        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        card.dataset.index = i % 6;
+        staggerObserver.observe(card);
+    });
+
+});
+</script>
+</body>
+</html>

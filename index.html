@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
     <link rel="icon" href="favicon.ico">
+    <style type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></style>
     <style>
 /* ===================================================
    KLINIK PRATAMA MITRA MULYA — Main Stylesheet
@@ -546,6 +547,62 @@ a:hover { color: var(--accent); }
 .visi-card p { color: rgba(255,255,255,0.85); font-size: 1rem; line-height: 1.8; }
 .misi-card ol { padding-left: 1.4rem; }
 .misi-card li { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem; line-height: 1.6; }
+
+/* ===== GALERI KLINIK ===== */
+.clinic-gallery {
+    margin-bottom: 6rem;
+}
+
+.gallery-intro {
+    max-width: 800px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.gallery-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: all var(--transition);
+}
+
+.gallery-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.gallery-img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-caption {
+    padding: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-img {
+        height: 250px;
+    }
+}
 
 /* ========== DOCS ========== */
 .docs-block { margin-bottom: 2rem; }
@@ -1195,45 +1252,6 @@ a:hover { color: var(--accent); }
         </div>
     </div>
 
-    <!-- Org Structure -->
-    <div class="org-block container reveal">
-        <h3 class="block-title">Struktur Organisasi</h3>
-        <div class="org-chart">
-            <div class="org-node top" data-modal="direktur">
-                <div class="org-avatar">👩‍⚕️</div>
-                <h4>Direktur / Founder</h4>
-                <small>Klinik Pratama Mitra Mulya</small>
-                <span class="org-click">Klik untuk info</span>
-            </div>
-            <div class="org-line"></div>
-            <div class="org-row">
-                <div class="org-node" data-modal="dokter-umum">
-                    <div class="org-avatar">👨‍⚕️</div>
-                    <h4>Dokter Umum</h4>
-                    <small>Poli Umum</small>
-                    <span class="org-click">Klik untuk info</span>
-                </div>
-                <div class="org-node" data-modal="dokter-gigi">
-                    <div class="org-avatar">🦷</div>
-                    <h4>Dokter Gigi</h4>
-                    <small>Poli Gigi</small>
-                    <span class="org-click">Klik untuk info</span>
-                </div>
-                <div class="org-node" data-modal="bidan">
-                    <div class="org-avatar">👶</div>
-                    <h4>Bidan / Perawat KIA</h4>
-                    <small>Poli KIA</small>
-                    <span class="org-click">Klik untuk info</span>
-                </div>
-                <div class="org-node" data-modal="admin">
-                    <div class="org-avatar">🗂️</div>
-                    <h4>Staff Administrasi</h4>
-                    <small>Front Office & Rekam Medis</small>
-                    <span class="org-click">Klik untuk info</span>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Values -->
     <div class="values-block container reveal">
@@ -1275,36 +1293,32 @@ a:hover { color: var(--accent); }
         </div>
     </div>
 
-    <!-- Dokumen & Kebijakan -->
-    <div class="docs-block container reveal">
-        <h3 class="block-title">Dokumen & Kebijakan Tata Kelola</h3>
-        <div class="docs-grid">
-            <div class="doc-item">
-                <div class="doc-icon">📜</div>
-                <div>
-                    <h4>Sertifikat Pendirian</h4>
-                    <p>Dokumen resmi pendirian Klinik Pratama Mitra Mulya sejak 13 September 2004.</p>
-                </div>
-                <button class="doc-btn">Lihat</button>
+    <!-- Galeri Klinik -->
+<div class="clinic-gallery container reveal">
+    <h3 class="block-title">Suasana Klinik Kami</h3>
+
+    <p class="gallery-intro">
+        Klinik Pratama Mitra Mulya menghadirkan lingkungan yang bersih, nyaman, dan ramah bagi setiap pasien. 
+        Dengan fasilitas yang tertata dengan baik serta suasana yang mendukung proses pelayanan kesehatan, 
+        kami berkomitmen memberikan pengalaman berobat yang aman dan menyenangkan bagi seluruh keluarga.
+    </p>
+
+    <div class="gallery-grid">
+        <div class="gallery-card">
+            <img src="klinik1.jpeg" alt="Klinik Mitra Mulya" class="gallery-img">
+            <div class="gallery-caption">
+                Area pelayanan yang nyaman dan tertata untuk mendukung kualitas pelayanan kesehatan.
             </div>
-            <div class="doc-item">
-                <div class="doc-icon">📋</div>
-                <div>
-                    <h4>Peraturan Klinik</h4>
-                    <p>Tata tertib dan aturan operasional yang berlaku di lingkungan klinik.</p>
-                </div>
-                <button class="doc-btn">Lihat</button>
-            </div>
-            <div class="doc-item">
-                <div class="doc-icon">⚖️</div>
-                <div>
-                    <h4>Kode Etik</h4>
-                    <p>Pedoman etika profesional bagi seluruh tenaga kesehatan dan staf klinik.</p>
-                </div>
-                <button class="doc-btn">Lihat</button>
+        </div>
+
+        <div class="gallery-card">
+            <img src="klinik2.jpeg" alt="Klinik Mitra Mulya" class="gallery-img">
+            <div class="gallery-caption">
+                Lingkungan klinik yang bersih dan ramah, menghadirkan kenyamanan bagi pasien dan keluarga.
             </div>
         </div>
     </div>
+</div>
 </section>
 
 
@@ -1453,70 +1467,38 @@ a:hover { color: var(--accent); }
         <div class="ratings-grid reveal">
             <div class="rating-card">
                 <div class="rating-stars">★★★★★</div>
-                <blockquote>"Bekerja di sini terasa seperti bersama keluarga. Lingkungannya sangat suportif dan pasiennya ramah-ramah."</blockquote>
+                <blockquote>"Selama 12 tahun bekerja, suasana kerjanya bikin nyaman dan betah karena bisa mengembangkan diri. Saran dan masukan selalu didengar serta interaksi selalu 2 arah."</blockquote>
                 <div class="rater-info">
-                    <div class="rater-avatar">👩‍⚕️</div>
+                    <div class="rater-avatar">👶</div>
                     <div>
-                        <strong>Nama Perawat</strong>
-                        <span>Perawat · Poli Umum</span>
+                        <strong>Neina Nur Fitriani S.Keb</strong>
+                        <span>Bidan · Poli KIA</span>
                     </div>
                 </div>
             </div>
             <div class="rating-card featured">
                 <div class="rating-stars">★★★★★</div>
-                <blockquote>"Saya bangga bisa berkontribusi pada kesehatan masyarakat. Manajemen sangat perhatian terhadap perkembangan staf."</blockquote>
-                <div class="rater-info">
-                    <div class="rater-avatar">👨‍⚕️</div>
-                    <div>
-                        <strong>Nama Dokter</strong>
-                        <span>Dokter Umum · Poli Umum</span>
-                    </div>
-                </div>
-            </div>
-            <div class="rating-card">
-                <div class="rating-stars">★★★★★</div>
-                <blockquote>"Jadwal kerja yang fleksibel dan rekan-rekan yang kompak membuat saya betah bekerja di sini selama bertahun-tahun."</blockquote>
+                <blockquote>"Saya merasa nyaman kerja disini. Dibandingkan dengan tempat kerja sebelumnya, disini sistem shiftnya terhitung nyaman dan rekan kerja nya pun bisa diajak kerja sama. Selain itu juga beban pelayanan nya masih dapat saya ikuti. Walaupun tergolong pegawai baru, saya sudah bisa beradaptasi dengan baik."</blockquote>
                 <div class="rater-info">
                     <div class="rater-avatar">👶</div>
                     <div>
-                        <strong>Nama Bidan</strong>
+                        <strong>Siska Rahayu, A.Md.Keb</strong>
                         <span>Bidan · Poli KIA</span>
                     </div>
                 </div>
             </div>
             <div class="rating-card">
-                <div class="rating-stars">★★★★☆</div>
-                <blockquote>"Tempat yang tepat untuk mengembangkan kemampuan administrasi medis. Banyak ilmu yang bisa saya pelajari di sini."</blockquote>
+                <div class="rating-stars">★★★★★</div>
+                <blockquote>"Saya bergabung di Klinik Mitra Mulya pada tahun 2024 dan sejauh ini pengalaman bekerja yang saya rasakan cukup baik. Lingkungan kerjanya terasa hangat dan membuat saya lebih mudah membangun hubungan dengan rekan kerja maupun menyesuaikan diri."</blockquote>
                 <div class="rater-info">
                     <div class="rater-avatar">🗂️</div>
                     <div>
-                        <strong>Nama Staff</strong>
-                        <span>Staff Administrasi · Front Office</span>
+                        <strong>Yeni Eka Anggraeni, A.Md.RMIK.</strong>
+                        <span>Staff Administrasi · Rekam Medis</span>
                     </div>
                 </div>
             </div>
-            <div class="rating-card">
-                <div class="rating-stars">★★★★★</div>
-                <blockquote>"Sebagai dokter gigi, saya merasa dihargai dan diberi kebebasan untuk memberikan pelayanan terbaik bagi pasien."</blockquote>
-                <div class="rater-info">
-                    <div class="rater-avatar">🦷</div>
-                    <div>
-                        <strong>Nama Dokter Gigi</strong>
-                        <span>Dokter Gigi · Poli Gigi</span>
-                    </div>
-                </div>
-            </div>
-            <div class="rating-card">
-                <div class="rating-stars">★★★★★</div>
-                <blockquote>"Budaya kerja yang jujur dan ramah membuat setiap hari terasa bermakna. Klinik ini benar-benar peduli pada stafnya."</blockquote>
-                <div class="rater-info">
-                    <div class="rater-avatar">💊</div>
-                    <div>
-                        <strong>Nama Apoteker</strong>
-                        <span>Apoteker · Farmasi</span>
-                    </div>
-                </div>
-            </div>
+            
         </div>
     </div>
 </section>
@@ -1598,93 +1580,31 @@ a:hover { color: var(--accent); }
             </div>
         </div>
 
-        <!-- Form Pendaftaran -->
+<!-- Form Pendaftaran -->
         <div class="apply-form-block reveal" id="applyForm">
-            <h3 class="block-title">Formulir Pendaftaran</h3>
-            <p class="form-intro">Isi data diri dengan lengkap. Semua kolom bertanda <span style="color:var(--accent)">*</span> wajib diisi.</p>
-            <form class="apply-form" id="careerForm" novalidate>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Nama Lengkap *</label>
-                        <input type="text" name="nama" placeholder="Nama sesuai KTP" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Nomor HP *</label>
-                        <input type="tel" name="phone" placeholder="08xxxxxxxxxx" required>
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Email *</label>
-                        <input type="email" name="email" placeholder="email@contoh.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Posisi yang Dilamar *</label>
-                        <select name="posisi" required>
-                            <option value="">Pilih Posisi</option>
-                            <option>Perawat</option>
-                            <option>Bidan</option>
-                            <option>Staff Administrasi</option>
-                            <option>Rekam Medis</option>
-                            <option>Apoteker</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-group full">
-                    <label>Alamat *</label>
-                    <textarea name="alamat" rows="2" placeholder="Alamat lengkap" required></textarea>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Pendidikan Terakhir *</label>
-                        <select name="pendidikan" required>
-                            <option value="">Pilih Pendidikan</option>
-                            <option>D3</option>
-                            <option>D4</option>
-                            <option>S1</option>
-                            <option>S2</option>
-                            <option>Profesi / Spesialis</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-group full upload-group">
-                    <label>Upload Dokumen</label>
-                    <div class="upload-grid">
-                        <div class="upload-item">
-                            <label class="upload-label" for="cv">
-                                <span class="upload-icon">📄</span>
-                                <span>CV / Resume</span>
-                                <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" hidden>
-                            </label>
-                        </div>
-                        <div class="upload-item">
-                            <label class="upload-label" for="surat">
-                                <span class="upload-icon">✉️</span>
-                                <span>Surat Lamaran</span>
-                                <input type="file" id="surat" name="surat_lamaran" accept=".pdf,.doc,.docx" hidden>
-                            </label>
-                        </div>
-                        <div class="upload-item">
-                            <label class="upload-label" for="ijazah">
-                                <span class="upload-icon">🎓</span>
-                                <span>Ijazah</span>
-                                <input type="file" id="ijazah" name="ijazah" accept=".pdf,.jpg,.png" hidden>
-                            </label>
-                        </div>
-                        <div class="upload-item">
-                            <label class="upload-label" for="str">
-                                <span class="upload-icon">📜</span>
-                                <span>STR Aktif</span>
-                                <input type="file" id="str" name="str" accept=".pdf,.jpg,.png" hidden>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-                <div class="form-submit">
-                    <button type="submit" class="btn-primary large">Kirim Lamaran <a href="https://wa.me/6282299585521" target="_blank"></a></button>
-                    <p class="form-note">Atau lamar langsung melalui <a href="https://wa.me/6281312868381?text=Halo, saya tertarik melamar posisi di Klinik Mitra Mulya" target="_blank">WhatsApp HR</a></p>
-                </div>
-            </form>
+    <h3 class="block-title">Cara Mengirim Lamaran</h3>
+
+    <p>Silakan siapkan dokumen berikut:</p>
+
+    <ul>
+        <li>📄 CV / Resume</li>
+        <li>✉️ Surat Lamaran</li>
+        <li>🎓 Ijazah Terakhir</li>
+        <li>📜 STR Aktif (untuk tenaga kesehatan)</li>
+    </ul>
+
+    <p>
+        Tekan tombol <b>Kirim Lamaran</b>, kemudian lengkapi data diri pada email yang telah disediakan dan lampirkan seluruh dokumen yang diperlukan.
+    </p>
+
+    <div class="form-submit">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=klinik.mitramulya@gmail.com&su=Lamaran%20Pekerjaan%20Klinik%20Mitra%20Mulya&body=Halo%20Tim%20HR%20Klinik%20Mitra%20Mulya,%0A%0ANama%20Lengkap%20:%20%0ANomor%20HP%20:%20%0AEmail%20:%20%0APosisi%20yang%20Dilamar%20:%20%0APendidikan%20Terakhir%20:%20%0AAlamat%20:%20%0A%0ASaya%20telah%20melampirkan%20dokumen%20pendukung.%0A%0ATerima%20kasih."
+           target="_blank"
+           class="btn-primary large">
+            📧 Kirim Lamaran
+        </a>
+    </div>
+</div>
             <div class="form-success" id="formSuccess" style="display:none">
                 <div class="success-icon">✅</div>
                 <h3>Lamaran Terkirim!</h3>
